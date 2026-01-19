@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <group id="odk-managed-catalog" prefer="public">
+    <uri name="https://w3id.org/pmd/enlimao//imports/pmdco_import.owl" uri="imports/pmdco_import.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//imports/pmdco_import.owl" uri="imports/pmdco_import.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//imports/logo_import.owl" uri="imports/logo_import.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//imports/tto_import.owl" uri="imports/tto_import.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//imports/hto_import.owl" uri="imports/hto_import.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//components/material_data.owl" uri="components/material_data.owl" />
+    <uri name="https://w3id.org/pmd/enlimao//components/process_data.owl" uri="components/process_data.owl" />
+  </group>
+</catalog>

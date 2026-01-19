@@ -1,0 +1,3 @@
+# Terms to import from hto ontology (SLME extraction)
+# Format: One IRI per line (e.g., https://w3id.org/pmd/co/PMDCO_0000001)
+# Leave empty to import nothing beyond references.

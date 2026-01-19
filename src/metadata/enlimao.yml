@@ -1,0 +1,27 @@
+# PURL configuration for http://purl.obolibrary.org/obo/enlimao
+
+idspace: ENLIMAO
+base_url: /obo/enlimao
+
+products:
+- enlimao.owl: https://raw.githubusercontent.com/materialdigital/sintharic/ELM-Ontology/main/enlimao.owl
+- enlimao.obo: https://raw.githubusercontent.com/materialdigital/sintharic/ELM-Ontology/main/enlimao.obo
+
+term_browser: ontobee
+example_terms:
+- ENLIMAO_0000000
+
+entries:
+
+- prefix: /releases/
+  replacement: https://raw.githubusercontent.com/materialdigital/sintharic/ELM-Ontology/v
+
+- prefix: /tracker/
+  replacement: https://github.com/materialdigital/sintharic/ELM-Ontology/issues
+
+- prefix: /about/
+  replacement: http://www.ontobee.org/ontology/ENLIMAO?iri=http://purl.obolibrary.org/obo/
+
+## generic fall-through, serve direct from github by default
+- prefix: /
+  replacement: https://raw.githubusercontent.com/materialdigital/sintharic/ELM-Ontology/main/

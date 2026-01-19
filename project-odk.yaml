@@ -15,10 +15,10 @@
 # ------------------------------------------------------------------------------
 # These identify your ontology and its location in version control
 
-id: placeholder_id
-title: "Placeholder Title"
+id: enlimao
+title: "Engineered Living Materials Ontology"
 github_org: materialdigital
-repo: placeholder_repo
+repo: sintharic/ELM-Ontology
 git_main_branch: main
 license: "CC-BY-4.0"
 description: >
@@ -31,12 +31,10 @@ description: >
 
 # edit_format: Format of the edit file (owl = OWL/XML, ofn = OWL Functional)
 edit_format: owl
-
 # edit_ontology_file: Path to your main ontology development file
 # This is where you make changes to your ontology
 # Will be updated to: src/ontology/<your_id>-edit.owl
-edit_ontology_file: "src/ontology/placeholder_id-edit.owl"
-
+edit_ontology_file: "src/ontology/enlimao-edit.owl"
 # ------------------------------------------------------------------------------
 # URI STRUCTURE (PMD CORE STANDARD)
 # ------------------------------------------------------------------------------
@@ -51,16 +49,13 @@ edit_ontology_file: "src/ontology/placeholder_id-edit.owl"
 
 # uribase: Base path for all ontology IRIs (WITHOUT trailing slash or ID)
 # ODK will append uribase_suffix to form the complete ontology IRI
-uribase: "https://w3id.org/pmd/co"
-
+uribase: "https://w3id.org/pmd"
 # uribase_suffix: Your ontology ID (gets appended to uribase)
 # Combined result: https://w3id.org/pmd/co/<uribase_suffix>/
-uribase_suffix: "placeholder_id"
-
+uribase_suffix: "enlimao/"
 # preferredPrefix: Uppercase prefix used in entity IDs and serializations
 # Example: "TRYCE" results in entity IDs like TRYCE_0000001
-preferredPrefix: "PLACEHOLDER"
-
+preferredPrefix: "ENLIMAO"
 # ------------------------------------------------------------------------------
 # NAMESPACES
 # ------------------------------------------------------------------------------
@@ -72,18 +67,14 @@ preferredPrefix: "PLACEHOLDER"
 #
 # When you create a new class in Protégé, ODK uses this namespace to generate:
 # https://w3id.org/pmd/co/tryce/TRYCE_0000001
-
 namespaces:
   - "https://w3id.org/pmd/co/placeholder_id/"
-
 # ------------------------------------------------------------------------------
 # TEMPLATES (DISABLED)
 # ------------------------------------------------------------------------------
 # We edit OWL files directly rather than using ROBOT templates
-
 use_templates: false
 use_context: true
-
 # ------------------------------------------------------------------------------
 # IMPORTS: PMD CORE ONTOLOGY
 # ------------------------------------------------------------------------------
@@ -91,7 +82,6 @@ use_context: true
 #
 # PMD Core is the upper-level ontology for all PMD application ontologies
 # module_type: slme = Syntactic Locality Module Extractor (extracts only needed terms)
-
 import_group:
   products:
     - id: pmdco
@@ -104,7 +94,21 @@ import_group:
       # This prevents PMD Core entities from being treated as local entities
       base_iris:
         - https://w3id.org/pmd/co/
-
+    - id: pmdco
+      title: PMD Core Ontology
+      mirror_from: https://raw.githubusercontent.com/materialdigital/core-ontology/refs/heads/main/pmdco-full.owl
+      module_type: slme
+      base_iris:
+        - https://w3id.org/pmd/co/
+    - id: logo
+      mirror_from: https://raw.githubusercontent.com/materialdigital/logistics-application-ontology/refs/heads/main/log-full.owl
+      module_type: slme
+    - id: tto
+      mirror_from: https://raw.githubusercontent.com/materialdigital/tensile-test-ontology/refs/heads/main/tto-full.owl
+      module_type: slme
+    - id: hto
+      mirror_from: https://raw.githubusercontent.com/materialdigital/heat-treatment-application-ontology/refs/heads/main/src/ontology/hto-full.owl
+      module_type: slme
 # ------------------------------------------------------------------------------
 # COMPONENTS
 # ------------------------------------------------------------------------------
@@ -115,10 +119,10 @@ import_group:
 # This helps organize large ontologies into logical modules
 #
 # This section will be populated by the setup workflow if components.txt exists
-
 components:
-  products: []
-
+  products:
+    - filename: material_data.owl
+    - filename: process_data.owl
 # ------------------------------------------------------------------------------
 # RELEASES
 # ------------------------------------------------------------------------------
@@ -126,14 +130,12 @@ components:
 
 # primary_release: The main release file (usually 'full')
 primary_release: full
-
 # release_artefacts: Types of release files to generate
 # - base: Just your ontology (no imports)
 # - full: Your ontology + all imports merged
 release_artefacts:
   - base
   - full
-
 # export_formats: File formats to generate for each release
 # - owl: OWL/XML (standard format, verbose)
 # - ttl: Turtle (human-readable RDF)
@@ -142,7 +144,6 @@ export_formats:
   - owl
   - ttl
   - json
-
 # ------------------------------------------------------------------------------
 # CI/CD CONFIGURATION
 # ------------------------------------------------------------------------------
@@ -150,9 +151,7 @@ export_formats:
 #
 # IMPORTANT: Set to empty array [] to disable ODK's default workflows
 # We use custom workflows in .github/workflows/ instead
-
 ci: []
-
 # ------------------------------------------------------------------------------
 # ID RANGES
 # ------------------------------------------------------------------------------
@@ -168,7 +167,30 @@ ci: []
 # Result: https://w3id.org/pmd/co/tryce/TRYCE_0000001
 #
 # This section will be populated by the setup workflow
-
-idranges: []
-
-namespaces: []
+idranges:
+  - allocatedto: Sai
+    idsfor: enlimao
+    idprefix: https://w3id.org/pmd/enlimao/ENLIMAO_
+    iddigits: 7
+    range_start: 0
+    range_end: 9999
+  - allocatedto: Teja
+    idsfor: enlimao
+    idprefix: https://w3id.org/pmd/enlimao/ENLIMAO_
+    iddigits: 7
+    range_start: 10000
+    range_end: 19999
+  - allocatedto: Reddy
+    idsfor: enlimao
+    idprefix: https://w3id.org/pmd/enlimao/ENLIMAO_
+    iddigits: 7
+    range_start: 20000
+    range_end: 29999
+  - allocatedto: others
+    idsfor: enlimao
+    idprefix: https://w3id.org/pmd/enlimao/ENLIMAO_
+    iddigits: 7
+    range_start: 30000
+    range_end: 39999
+namespaces:
+  - https://w3id.org/pmd/enlimao/

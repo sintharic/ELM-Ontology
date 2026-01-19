@@ -1,0 +1,42 @@
+Prefix(:=<https://w3id.org/pmd/enlimao//components/material_data.owl#>)
+Prefix(dc:=<http://purl.org/dc/terms/>)
+Prefix(obo:=<http://purl.obolibrary.org/obo/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(foaf:=<http://xmlns.com/foaf/0.1/>)
+Prefix(prov:=<http://www.w3.org/ns/prov#>)
+Prefix(rdfa:=<http://www.w3.org/ns/rdfa#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(skos:=<http://www.w3.org/2004/02/skos/core#>)
+Prefix(void:=<http://rdfs.org/ns/void#>)
+Prefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)
+
+
+Ontology(<https://w3id.org/pmd/enlimao//components/material_data.owl>
+<https://w3id.org/pmd/enlimao//releases/2026-01-19/components/material_data.owl>
+Annotation(owl:versionInfo "2026-01-19")
+
+Declaration(Class(obo:BFO_0000017))
+Declaration(Class(obo:BFO_0000020))
+Declaration(Class(<https://w3id.org/pmd/co/PMD_0000000>))
+Declaration(Class(<https://w3id.org/pmd/co/PMD_0000001>))
+
+
+############################
+#   Classes
+############################
+
+# Class: obo:BFO_0000017 (realizable entity)
+
+AnnotationAssertion(rdfs:label obo:BFO_0000017 "realizable entity")
+SubClassOf(obo:BFO_0000017 obo:BFO_0000020)
+
+# Class: <https://w3id.org/pmd/co/PMD_0000000> (material)
+
+AnnotationAssertion(rdfs:label <https://w3id.org/pmd/co/PMD_0000000> "material")
+SubClassOf(<https://w3id.org/pmd/co/PMD_0000000> <https://w3id.org/pmd/co/PMD_0000001>)
+
+
+)
